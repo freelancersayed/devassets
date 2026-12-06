@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { admin } from "better-auth/plugins";
+import { headers } from "next/headers";
 import client from "./mongodb";
 
 const db = client.db(process.env.DB_NAME || "DevAssets");
@@ -23,6 +24,16 @@ export const auth = betterAuth({
   ],
   emailAndPassword: {
     enabled: true,
+  },
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "user",
+        input: false, // prevent users from setting role="admin" during public signup
+      },
+    },
   },
   socialProviders: {
     google: {
@@ -49,3 +60,19 @@ export const auth = betterAuth({
     }),
   ],
 });
+
+export async function getServerSession() {
+  return auth.api.getSession({
+    headers: await headers(),
+  });
+}
+
+export async function requireAdminSession() {
+  const session = await getServerSession();
+  if (!session?.user || (session.user as { role?: string }).role !== "admin") {
+    return null;
+  }
+  return session;
+}
+
+

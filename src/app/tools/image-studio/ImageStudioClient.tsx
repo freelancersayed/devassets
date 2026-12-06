@@ -3,6 +3,14 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
+  LuDownload,
+  LuImage,
+  LuPlus,
+  LuShieldCheck,
+  LuSlidersHorizontal,
+  LuX,
+} from "react-icons/lu";
+import {
   type ImageOutputFormat,
   type AspectRatioPreset,
   type ResizeFitMode,
@@ -242,9 +250,7 @@ export default function ImageStudioClient() {
               }`}
             >
               <div className="mx-auto w-16 h-16 rounded-2xl bg-emerald-950/80 border border-emerald-800/60 flex items-center justify-center text-emerald-400 mb-4 shadow-inner">
-                <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+                <LuImage className="w-8 h-8" />
               </div>
               <p className="text-base sm:text-lg font-bold text-slate-100">
                 Drag &amp; drop images here or click to browse
@@ -265,9 +271,7 @@ export default function ImageStudioClient() {
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-950 border border-emerald-800/60 text-emerald-400">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                    </svg>
+                    <LuSlidersHorizontal className="w-5 h-5" />
                   </span>
                   <div>
                     <h2 className="text-lg font-bold text-slate-100">Studio Settings</h2>
@@ -290,9 +294,7 @@ export default function ImageStudioClient() {
                     onClick={() => addMoreInputRef.current?.click()}
                     className="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 border border-slate-700/60 cursor-pointer"
                   >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
+                    <LuPlus className="w-4 h-4" />
                     <span>Add More</span>
                   </button>
                   <button
@@ -492,9 +494,7 @@ export default function ImageStudioClient() {
                     disabled={isProcessing}
                     className="flex-1 sm:flex-none flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
+                    <LuDownload className="w-5 h-5" />
                     <span>Download All as ZIP (.zip)</span>
                   </button>
                 ) : (
@@ -504,9 +504,7 @@ export default function ImageStudioClient() {
                     disabled={isProcessing || !items[0]?.result}
                     className="flex-1 sm:flex-none flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
+                    <LuDownload className="w-5 h-5" />
                     <span>Download Processed Image</span>
                   </button>
                 )}
@@ -541,9 +539,7 @@ export default function ImageStudioClient() {
                         className="absolute top-2.5 right-2.5 h-7 w-7 rounded-full bg-slate-900/80 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shadow-md"
                         title="Remove image"
                       >
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
+                        <LuX className="w-4 h-4" />
                       </button>
 
                       {/* Savings Pill */}
@@ -596,9 +592,7 @@ export default function ImageStudioClient() {
                         disabled={!res}
                         className="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                        </svg>
+                        <LuDownload className="w-4 h-4" />
                         <span>Download ({res?.outputFormat.toUpperCase()})</span>
                       </button>
                     </div>
@@ -612,9 +606,7 @@ export default function ImageStudioClient() {
         {/* Feature / Privacy Assurance Footer */}
         <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6 sm:p-8 text-center space-y-3">
           <div className="flex items-center justify-center gap-2 text-emerald-400 text-sm font-bold">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+            <LuShieldCheck className="w-5 h-5" />
             <span>100% Client-Side Privacy &amp; Zero Telemetry</span>
           </div>
           <p className="text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">

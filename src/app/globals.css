@@ -12,6 +12,8 @@
   --color-brand-heading: #FAFAFA;
   --color-brand-muted: #A1A1AA;
   --color-brand-amber: #F59E0B;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ─── Base Layer ─── */

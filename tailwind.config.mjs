@@ -16,6 +16,10 @@ export default {
           amber: '#F59E0B',
         },
       },
+      fontFamily: {
+        sans: ['var(--font-geist-sans)', 'Inter', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'monospace'],
+      },
       boxShadow: {
         'emerald-glow': '0 0 25px rgba(16, 185, 129, 0.35)',
         'card-border': 'inset 0 1px 0 rgba(255, 255, 255, 0.05)',

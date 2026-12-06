@@ -2,6 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import {
+  LuBot,
+  LuChevronDown,
+  LuMessageSquare,
+  LuSend,
+  LuX,
+} from "react-icons/lu";
 
 interface Message {
   id: string;
@@ -211,9 +218,7 @@ export default function AiChatWidget() {
           <div className="flex items-center justify-between px-5 py-4 border-b border-[#27272A] bg-[#09090B] relative z-10">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-[#18181B] border border-[#27272A] flex items-center justify-center text-[#10B981]">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693l-1.57-.393m15.6 0l1.24 3.72a2.25 2.25 0 01-2.134 2.98H4.724a2.25 2.25 0 01-2.134-2.98l1.24-3.72" />
-                </svg>
+                <LuBot className="w-4 h-4" />
               </div>
               <div>
                 <h3 className="text-[#FAFAFA] font-semibold text-sm flex items-center gap-1.5">
@@ -237,9 +242,7 @@ export default function AiChatWidget() {
                 aria-label="Minimize Chat Window"
                 className="p-1.5 rounded-lg hover:bg-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
               >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                <LuChevronDown className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -331,9 +334,7 @@ export default function AiChatWidget() {
               aria-label="Send message"
               className="w-9 h-9 rounded-xl bg-[#10B981] text-[#09090B] font-bold flex items-center justify-center hover:bg-[#34D399] disabled:opacity-40 transition-all cursor-pointer shrink-0 shadow-sm active:scale-95"
             >
-              <svg className="w-4 h-4 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 19V5m0 0l-7 7m7-7l7 7" />
-              </svg>
+              <LuSend className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -349,13 +350,9 @@ export default function AiChatWidget() {
           className="w-13 h-13 rounded-2xl bg-[#10B981] hover:bg-[#34D399] text-[#09090B] shadow-lg shadow-[#10B981]/25 hover:scale-105 active:scale-95 transition-all flex items-center justify-center cursor-pointer relative border border-[#10B981]"
         >
           {isOpen ? (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <LuX className="w-6 h-6" />
           ) : (
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+            <LuMessageSquare className="w-6 h-6" />
           )}
 
           {/* Status Dot */}

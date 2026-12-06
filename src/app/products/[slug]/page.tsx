@@ -1,11 +1,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { LuCheck } from "react-icons/lu";
 import { getProductBySlug, getAllSlugs } from "@/data/products";
+import {
+  catalogItemToCatalogProduct,
+  getPublishedCatalogItemBySlug,
+} from "@/lib/catalog-items";
 import ProductPageClient from "./ProductPageClient";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+async function resolveProductBySlug(slug: string) {
+  const dbItem = await getPublishedCatalogItemBySlug(slug);
+  if (dbItem) {
+    return catalogItemToCatalogProduct(dbItem);
+  }
+  return getProductBySlug(slug);
 }
 
 export async function generateStaticParams() {
@@ -14,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await resolveProductBySlug(slug);
   if (!product) return {};
 
   return {
@@ -34,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await resolveProductBySlug(slug);
 
   if (!product) {
     notFound();
@@ -144,19 +159,10 @@ export default async function ProductPage({ params }: Props) {
                     key={i}
                     className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
                   >
-                    <svg
+                    <LuCheck
                       className="h-4 w-4 text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={3}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}

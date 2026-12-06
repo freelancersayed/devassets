@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import dynamic from "next/dynamic";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
 
 // Dynamic import for client components to reduce initial SSR payload
 const AiChatWidget = dynamic(() => import("@/components/AiChatWidget"));
 
-const inter = Inter({
+const geistSans = Geist({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-geist-sans",
+  preload: true,
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-geist-mono",
   preload: true,
 });
 
@@ -86,7 +92,7 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   other: {
-    "theme-color": "#020617",
+    "theme-color": "#09090B",
     "color-scheme": "dark",
   },
 };
@@ -97,7 +103,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} dark scroll-smooth`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://d1f8f9xcsvx3ha.cloudfront.net" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://d1f8f9xcsvx3ha.cloudfront.net" />
@@ -154,20 +164,21 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased font-[family-name:var(--font-inter)] bg-[#09090B] text-[#A1A1AA]">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          storageKey="devassets-theme"
+      <body className="antialiased font-sans bg-[#09090B] text-[#A1A1AA]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#10B981] focus:text-[#09090B] focus:text-sm focus:font-semibold"
         >
-          <div className="min-h-screen flex flex-col">
-            <Navbar />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <AiChatWidget />
-        </ThemeProvider>
+          Skip to content
+        </a>
+        <div className="min-h-screen flex flex-col">
+          <Navbar />
+          <main id="main-content" className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </div>
+        <AiChatWidget />
         <Script
           id="fsc-api"
           src="https://d1f8f9xcsvx3ha.cloudfront.net/sbl/0.8.5/fastspring-builder.min.js"

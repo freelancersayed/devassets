@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { LuCheck, LuLoaderCircle, LuX } from "react-icons/lu";
 import type { Product } from "@/data/products";
 import { useSession } from "@/lib/auth-client";
 
@@ -160,19 +161,7 @@ export default function CheckoutModal({ product, onClose }: CheckoutModalProps) 
           aria-label="Close checkout modal"
           className="absolute top-4 right-4 text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
         >
-          <svg
-            className="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <LuX className="h-5 w-5" />
         </button>
 
         {/* Header */}
@@ -221,19 +210,7 @@ export default function CheckoutModal({ product, onClose }: CheckoutModalProps) 
                   key={i}
                   className="flex items-start gap-2 text-xs text-[#A1A1AA]"
                 >
-                  <svg
-                    className="h-3.5 w-3.5 text-[#10B981] shrink-0 mt-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
+                  <LuCheck className="h-3.5 w-3.5 text-[#10B981] shrink-0 mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -294,26 +271,7 @@ export default function CheckoutModal({ product, onClose }: CheckoutModalProps) 
         >
           {isProcessing ? (
             <>
-              <svg
-                className="animate-spin -ml-1 mr-2 h-4 w-4 text-[#09090B]"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8v8H4z"
-                ></path>
-              </svg>
+              <LuLoaderCircle className="animate-spin -ml-1 mr-2 h-4 w-4 text-[#09090B]" />
               <span>Connecting to FastSpring...</span>
             </>
           ) : (

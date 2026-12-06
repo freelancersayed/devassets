@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LuMenu, LuX } from "react-icons/lu";
 import { useSession, signOut } from "@/lib/auth-client";
-import ThemeToggle from "./ThemeToggle";
 
 interface NavItem {
   id: string;
@@ -62,41 +62,7 @@ export default function Navbar() {
     }
 
     if (pathname === "/") {
-      const syncActiveSectionFromHashOrScroll = () => {
-        const hash = window.location.hash.toLowerCase();
-        if (hash === "#tools") {
-          setActiveItem("tools");
-          return;
-        }
-        if (hash === "#prompts") {
-          setActiveItem("prompts");
-          return;
-        }
-        if (hash === "#guides" || hash === "#pdf") {
-          setActiveItem("guides");
-          return;
-        }
-
-        if (window.scrollY < 200) {
-          setActiveItem("home");
-        }
-      };
-
-      syncActiveSectionFromHashOrScroll();
-
-      const handleScroll = () => {
-        if (window.scrollY < 200) {
-          setActiveItem("home");
-        }
-      };
-
-      window.addEventListener("hashchange", syncActiveSectionFromHashOrScroll);
-      window.addEventListener("scroll", handleScroll, { passive: true });
-
-      return () => {
-        window.removeEventListener("hashchange", syncActiveSectionFromHashOrScroll);
-        window.removeEventListener("scroll", handleScroll);
-      };
+      setActiveItem("home");
     } else {
       setActiveItem("");
     }
@@ -119,37 +85,14 @@ export default function Navbar() {
   ) => {
     setIsOpen(false);
 
-    if (item.id === "about" || item.id === "contact" || item.id === "prompts") {
-      setActiveItem(item.id);
+    if (item.id === "home" && pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveItem("home");
       return;
     }
 
-    if (pathname === "/") {
-      e.preventDefault();
-
-      if (item.id === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        window.history.pushState(null, "", "/");
-        setActiveItem("home");
-      } else if (item.id === "tools") {
-        const el = document.getElementById("tools");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        window.history.pushState(null, "", "/#tools");
-        setActiveItem("tools");
-      } else if (item.id === "guides") {
-        window.dispatchEvent(
-          new CustomEvent("filter-catalog", { detail: { category: "pdf" } })
-        );
-        const el =
-          document.getElementById("catalog-filter") ||
-          document.getElementById("products");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        window.history.pushState(null, "", "/#guides");
-        setActiveItem("guides");
-      }
-    } else {
-      setActiveItem(item.id);
-    }
+    setActiveItem(item.id);
   };
 
   return (
@@ -164,13 +107,13 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group"
           >
             {/* Terminal prompt symbol in Emerald #10B981 */}
-            <div className="w-7 h-7 rounded-lg bg-[#18181B] border border-[#27272A] text-[#10B981] flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
+            <div className="w-7 h-7 rounded-lg bg-[#18181B] border border-[#27272A] text-[#10B981] flex items-center justify-center transition-colors group-hover:border-[#10B981]/50">
               <svg
                 className="w-3.5 h-3.5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth={2.5}
+                strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -188,7 +131,7 @@ export default function Navbar() {
         {/* COLUMN 2: CENTER 4-ITEM PILL BAR */}
         <nav
           aria-label="Main Navigation"
-          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 bg-[#18181B]/80 border border-[#27272A] rounded-full px-2 py-1 backdrop-blur-md shadow-xs"
+          className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 bg-[#18181B]/80 border border-[#27272A] rounded-full px-2 py-1 backdrop-blur-md"
         >
           {centerNavItems.map((item) => {
             const isActive = activeItem === item.id;
@@ -197,7 +140,7 @@ export default function Navbar() {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
                   isActive
                     ? "bg-[#27272A] text-[#FAFAFA] font-semibold"
                     : "text-[#A1A1AA] hover:text-[#FAFAFA]"
@@ -209,14 +152,17 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* COLUMN 3: THEME TOGGLE & AUTH ACTIONS */}
+        {/* COLUMN 3: AUTH ACTIONS */}
         <div className="flex items-center gap-3 shrink-0">
-          <ThemeToggle />
 
           {session?.user ? (
             <div className="hidden md:flex items-center gap-2.5">
               <Link
-                href="/dashboard"
+                href={
+                  (session.user as { role?: string }).role === "admin"
+                    ? "/dashboard/admin"
+                    : "/dashboard"
+                }
                 className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-xs font-medium text-[#FAFAFA] transition-colors"
               >
                 {session.user.image ? (
@@ -271,28 +217,11 @@ export default function Navbar() {
             aria-label={isOpen ? "Close menu" : "Open menu"}
             className="flex md:hidden p-2 rounded-lg text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#18181B] border border-[#27272A] transition-colors cursor-pointer"
           >
-            <svg
-              className="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {isOpen ? (
-                <>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </>
-              ) : (
-                <>
-                  <line x1="4" y1="6" x2="20" y2="6" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <line x1="4" y1="18" x2="20" y2="18" />
-                </>
-              )}
-            </svg>
+            {isOpen ? (
+              <LuX className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <LuMenu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -320,20 +249,21 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="pt-3 border-t border-[#27272A] flex items-center justify-between px-1">
-            <span className="text-xs font-mono text-[#A1A1AA]">Theme</span>
-            <ThemeToggle />
-          </div>
-
           <div className="pt-3 border-t border-[#27272A] flex flex-col gap-2">
             {session?.user ? (
               <>
                 <Link
-                  href="/dashboard"
+                  href={
+                    (session.user as { role?: string }).role === "admin"
+                      ? "/dashboard/admin"
+                      : "/dashboard"
+                  }
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 w-full py-2 rounded-lg text-sm font-medium text-[#09090B] bg-[#10B981] hover:bg-[#34D399] transition-colors"
                 >
-                  Dashboard
+                  {(session.user as { role?: string }).role === "admin"
+                    ? "Admin Dashboard"
+                    : "Dashboard"}
                 </Link>
                 <button
                   type="button"

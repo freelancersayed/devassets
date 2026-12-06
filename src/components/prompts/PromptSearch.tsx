@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LuSearch, LuX } from "react-icons/lu";
 
 interface PromptSearchProps {
   value: string;
@@ -37,20 +38,7 @@ export default function PromptSearch({
 
       {/* Left Search Icon */}
       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          />
-        </svg>
+        <LuSearch className="w-5 h-5" aria-hidden="true" />
       </div>
 
       {/* Search Input */}
@@ -73,9 +61,7 @@ export default function PromptSearch({
             aria-label="Clear search input"
             className="p-1 rounded-md text-[#71717A] hover:text-[#FAFAFA] hover:bg-[#27272A] transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <LuX className="w-4 h-4" />
           </button>
         ) : null}
 

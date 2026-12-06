@@ -3,6 +3,16 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import { Document, Packer, Paragraph, TextRun } from "docx";
+import {
+  LuCheck,
+  LuChevronLeft,
+  LuCircleCheck,
+  LuDownload,
+  LuFileText,
+  LuLoaderCircle,
+  LuTriangleAlert,
+  LuUpload,
+} from "react-icons/lu";
 
 declare global {
   interface Window {
@@ -289,15 +299,7 @@ export default function PdfToWordClient() {
           href="/#tools"
           className="inline-flex items-center gap-2 text-xs font-mono text-[#71717A] hover:text-[#10B981] transition-colors group"
         >
-          <svg
-            className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
+          <LuChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
           Back to Tools
         </Link>
       </div>
@@ -329,9 +331,7 @@ export default function PdfToWordClient() {
                 key={b}
                 className="flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-950/50 border border-emerald-800/40 px-3 py-1.5 rounded-full"
               >
-                <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
+                <LuCheck className="w-3 h-3" />
                 {b}
               </span>
             ))}
@@ -374,9 +374,7 @@ export default function PdfToWordClient() {
                 id="pdfFileInput"
               />
               <div className="mx-auto mb-4 w-16 h-16 rounded-xl bg-[#09090B] border border-[#27272A] text-[#10B981] flex items-center justify-center">
-                <svg className="w-8 h-8 text-[#10B981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                </svg>
+                <LuFileText className="w-8 h-8 text-[#10B981]" />
               </div>
               {status === "loading-lib" ? (
                 <>
@@ -390,9 +388,7 @@ export default function PdfToWordClient() {
                   </p>
                   <p className="text-sm text-[#A1A1AA] mb-4">or click to browse files</p>
                   <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#09090B] text-sm font-semibold transition-colors shadow-emerald-glow">
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
+                    <LuUpload className="w-4 h-4" />
                     Choose PDF File
                   </span>
                   <p className="text-[11px] text-[#71717A] mt-4 font-mono">
@@ -407,10 +403,7 @@ export default function PdfToWordClient() {
           {status === "processing" && (
             <div className="rounded-xl border border-[#27272A] bg-[#18181B] p-8 text-center space-y-5 shadow-2xl">
               <div className="mx-auto w-16 h-16 rounded-xl bg-[#09090B] border border-[#27272A] flex items-center justify-center">
-                <svg className="animate-spin w-8 h-8 text-[#10B981]" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                </svg>
+                <LuLoaderCircle className="animate-spin w-8 h-8 text-[#10B981]" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-[#10B981] animate-pulse">{statusMsg}</p>
@@ -433,9 +426,7 @@ export default function PdfToWordClient() {
           {status === "error" && (
             <div className="rounded-2xl border border-red-800/40 bg-red-950/20 p-6 text-center space-y-4">
               <div className="mx-auto w-12 h-12 rounded-xl bg-red-950/60 border border-red-800/50 flex items-center justify-center">
-                <svg className="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                </svg>
+                <LuTriangleAlert className="w-6 h-6 text-red-400" />
               </div>
               <p className="text-sm font-semibold text-red-400">{statusMsg}</p>
               <button
@@ -453,9 +444,7 @@ export default function PdfToWordClient() {
               {/* Success Header */}
               <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-950/30 border border-emerald-800/40">
                 <div className="w-9 h-9 rounded-lg bg-emerald-950/60 border border-emerald-700/50 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+                  <LuCircleCheck className="w-5 h-5 text-emerald-400" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-emerald-400">Extraction Complete!</p>
@@ -499,9 +488,7 @@ export default function PdfToWordClient() {
                   onClick={downloadTxt}
                   className="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] text-[#FAFAFA] font-semibold text-sm transition-all duration-200 active:scale-[0.98] cursor-pointer"
                 >
-                  <svg className="w-4 h-4 text-[#10B981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
+                  <LuDownload className="w-4 h-4 text-[#10B981]" />
                   Download as .TXT
                 </button>
 
@@ -512,17 +499,12 @@ export default function PdfToWordClient() {
                 >
                   {isGeneratingDocx ? (
                     <>
-                      <svg className="animate-spin w-4 h-4 text-[#09090B]" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                      </svg>
+                      <LuLoaderCircle className="animate-spin w-4 h-4 text-[#09090B]" />
                       <span>Packaging Word Document...</span>
                     </>
                   ) : (
                     <>
-                      <svg className="w-4 h-4 text-[#09090B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                      </svg>
+                      <LuDownload className="w-4 h-4 text-[#09090B]" />
                       <span>Download OpenXML Word (.DOCX)</span>
                     </>
                   )}

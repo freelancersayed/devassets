@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LuArrowLeft } from "react-icons/lu";
 import ConverterCard from "@/components/ConverterCard";
 
 export default function ImageToWordClient() {
@@ -13,9 +14,7 @@ export default function ImageToWordClient() {
             href="/#tools"
             className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#10B981] transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
+            <LuArrowLeft className="w-4 h-4" />
             <span>Back to All Free Tools</span>
           </Link>
 

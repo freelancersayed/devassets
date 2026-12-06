@@ -25,17 +25,17 @@ export default function Footer() {
               Curated client-side developer utilities, deterministic AI prompt engineering libraries, and production-tested React architecture toolkits.
             </p>
 
-            <div className="pt-1 text-[11px] font-mono text-[#71717A]">
-              Operated by Md Sayed &middot; satkhira-9450, Khulna, Bangladesh
+            <div className="pt-1 text-xs font-mono text-[#A1A1AA]">
+              DevAssets &bull; Operated by Md Sayed &middot; Satkhira-9450, Khulna, Bangladesh
             </div>
           </div>
 
           {/* Quick Navigation */}
           <div className="md:col-span-3 space-y-2.5">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#FAFAFA] font-semibold">
+            <div className="font-mono text-xs text-[#FAFAFA] font-medium">
               Resources
             </div>
-            <ul className="space-y-1.5 text-[#A1A1AA]">
+            <ul className="space-y-2 text-[#A1A1AA]">
               <li>
                 <Link href="/tools" className="hover:text-[#10B981] transition-colors">
                   Browser Utilities
@@ -47,8 +47,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#products" className="hover:text-[#10B981] transition-colors">
-                  Pricing &amp; Bundles
+                <Link href="/guides" className="hover:text-[#10B981] transition-colors">
+                  Learning Guides
                 </Link>
               </li>
               <li>
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Compliance & Contact */}
           <div className="md:col-span-3 space-y-2.5">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[#FAFAFA] font-semibold">
+            <div className="font-mono text-xs text-[#FAFAFA] font-medium">
               Support &amp; Compliance
             </div>
             <p className="text-[#A1A1AA]">

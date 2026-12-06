@@ -2,6 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import {
+  LuArrowLeft,
+  LuCheck,
+  LuCopy,
+  LuEye,
+  LuHeart,
+  LuLock,
+} from "react-icons/lu";
 import { Prompt } from "@/types/prompt";
 import PromptCard from "./PromptCard";
 import { useSession } from "@/lib/auth-client";
@@ -85,9 +93,7 @@ export default function PromptDetailView({
             href="/prompts"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#FAFAFA] bg-[#18181B] hover:bg-[#27272A] border border-[#27272A] transition-all cursor-pointer font-mono"
           >
-            <svg className="w-4 h-4 text-[#10B981]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
+            <LuArrowLeft className="w-4 h-4 text-[#10B981]" />
             <span>Back to All Prompts</span>
           </Link>
 
@@ -111,16 +117,11 @@ export default function PromptDetailView({
                   {prompt.category}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs text-[#A1A1AA] bg-[#18181B] border border-[#27272A] flex items-center gap-1.5">
-                  <svg className="w-3.5 h-3.5 text-[#71717A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
+                  <LuEye className="w-3.5 h-3.5 text-[#71717A]" />
                   <span>{viewCount.toLocaleString()} views</span>
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs text-[#A1A1AA] bg-[#18181B] border border-[#27272A] flex items-center gap-1.5">
-                  <svg className="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                  </svg>
+                  <LuHeart className="w-3.5 h-3.5 text-rose-400 fill-current" />
                   <span>{prompt.likesCount || 120} likes</span>
                 </span>
               </div>
@@ -183,16 +184,12 @@ export default function PromptDetailView({
                   >
                     {copied ? (
                       <>
-                        <svg className="w-4 h-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
+                        <LuCheck className="w-4 h-4 text-emerald-300" />
                         <span>Copied!</span>
                       </>
                     ) : (
                       <>
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
+                        <LuCopy className="w-4 h-4" />
                         <span>Copy Full Prompt</span>
                       </>
                     )}
@@ -207,9 +204,7 @@ export default function PromptDetailView({
                     {unlockedContent}
                   </div>
                   <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-950/20 border border-emerald-500/20 px-3.5 py-2 rounded-xl">
-                    <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+                    <LuCheck className="w-4 h-4 shrink-0" />
                     <span>Full prompt unlocked and verified for production use.</span>
                   </div>
                 </div>
@@ -229,9 +224,7 @@ export default function PromptDetailView({
                   {/* Blurred Lock Banner */}
                   <div className="relative rounded-xl border border-[#27272A] bg-[#18181B] p-8 text-center space-y-4 overflow-hidden shadow-2xl">
                     <div className="w-12 h-12 mx-auto rounded-xl bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#10B981]">
-                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                      </svg>
+                      <LuLock className="w-6 h-6" />
                     </div>
 
                     <div className="space-y-1 max-w-md mx-auto">
@@ -325,9 +318,7 @@ export default function PromptDetailView({
                   onClick={handleCopyPrompt}
                   className="w-full py-3.5 rounded-xl text-sm font-semibold text-[#09090B] bg-[#10B981] hover:bg-[#34D399] shadow-emerald-glow transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
+                  <LuCopy className="w-4 h-4" />
                   <span>{copied ? "Copied to Clipboard!" : "Copy Full Prompt"}</span>
                 </button>
               ) : isFree ? (

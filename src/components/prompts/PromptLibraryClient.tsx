@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useTransition } from "react";
+import { LuSearch } from "react-icons/lu";
 import { PromptApiResponse } from "@/types/prompt";
 import PromptCard from "./PromptCard";
 import PromptSearch from "./PromptSearch";
@@ -174,19 +175,21 @@ export default function PromptLibraryClient({
       ) : (
         /* Empty State */
         <div className="rounded-2xl border border-[#27272A] bg-[#18181B] p-12 text-center space-y-4 max-w-lg mx-auto">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#10B981] text-xl">
-            🔍
+          <div className="w-10 h-10 mx-auto rounded-lg bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#10B981]">
+            <LuSearch className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#FAFAFA]">No AI prompts found</h3>
+            <h3 className="text-base font-semibold text-[#FAFAFA]">
+              No AI prompts found
+            </h3>
             <p className="text-xs text-[#A1A1AA] leading-relaxed">
-              We couldn&apos;t find any prompts matching &ldquo;{search || category}&rdquo;. Try another keyword or browse all categories.
+              No prompts match &ldquo;{search || category}&rdquo;. Try another keyword or browse all categories.
             </p>
           </div>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-semibold text-[#09090B] bg-[#10B981] hover:bg-[#34D399] shadow-emerald-glow transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-[#09090B] bg-[#10B981] hover:bg-[#34D399] transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

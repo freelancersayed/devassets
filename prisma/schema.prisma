@@ -15,6 +15,7 @@ enum PurchaseStatus {
 model User {
   id        String         @id @default(auto()) @map("_id") @db.ObjectId
   email     String         @unique
+  role      String         @default("user")
   createdAt DateTime       @default(now())
   purchases UserPurchase[]
   credits   UserCredit[]
@@ -44,4 +45,24 @@ model UserCredit {
 
   @@unique([userId])
   @@map("user_credits")
+}
+
+model CatalogItem {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  type          String
+  title         String
+  slug          String   @unique
+  description   String
+  price         Float
+  regularPrice  Float?
+  badge         String
+  deliverables  String[]
+  samplePreview String?
+  chapters      String[]
+  assetUrl      String?
+  status        String   @default("published")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("catalog_items")
 }

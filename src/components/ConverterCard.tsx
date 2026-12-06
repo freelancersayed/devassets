@@ -3,6 +3,14 @@
 import { useState, useRef, useEffect, DragEvent, ChangeEvent } from "react";
 import { Document, Packer, Paragraph, TextRun } from "docx";
 import { BanglaLikhi } from "bangla-likhi";
+import {
+  LuCheck,
+  LuCircleAlert,
+  LuDownload,
+  LuImage,
+  LuLoaderCircle,
+  LuUpload,
+} from "react-icons/lu";
 
 declare global {
   interface Window {
@@ -303,9 +311,7 @@ export default function ConverterCard() {
       <div className="flex items-center justify-between pb-6 border-b border-[#27272A] mb-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#09090B] border border-[#27272A] flex items-center justify-center text-[#10B981]">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+            <LuImage className="w-6 h-6" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-[#FAFAFA] tracking-tight">Image to Word Formatted Converter</h2>
@@ -426,9 +432,7 @@ export default function ConverterCard() {
         ) : (
           <div className="flex flex-col items-center gap-3">
             <div className="w-14 h-14 rounded-2xl bg-[#18181B] border border-[#27272A] flex items-center justify-center text-[#10B981] group-hover:scale-110 transition-transform">
-              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
+              <LuUpload className="w-7 h-7" />
             </div>
             <div>
               <p className="text-sm font-semibold text-[#FAFAFA]">
@@ -455,20 +459,13 @@ export default function ConverterCard() {
         >
           <div className="flex items-start gap-3">
             {status === "processing" && (
-              <svg className="animate-spin w-5 h-5 text-[#10B981] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-              </svg>
+              <LuLoaderCircle className="animate-spin w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />
             )}
             {status === "done" && (
-              <svg className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+              <LuCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             )}
             {status === "error" && (
-              <svg className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <LuCircleAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
             )}
             <div className="flex-1">
               <span className="font-semibold block">
@@ -568,9 +565,7 @@ export default function ConverterCard() {
             </>
           ) : (
             <>
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
+              <LuDownload className="w-5 h-5" />
               <span>
                 Convert &amp; Download in {outputFont === "bijoy" ? "বিজয় (SutonnyMJ)" : "ইউনিকোড"}
               </span>

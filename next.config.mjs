@@ -45,26 +45,35 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
-      // Aggressive caching for Next.js immutable static build assets
+      // Only apply immutable caching in production where chunk filenames are content-hashed;
+      // in development, chunk URLs (e.g. /_next/static/chunks/app/page.js) are unhashed.
       {
         source: "/_next/static/(.*)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value:
+              process.env.NODE_ENV === "production"
+                ? "public, max-age=31536000, immutable"
+                : "no-store, must-revalidate",
           },
         ],
       },
-      // Caching for public static images and media
-      {
-        source: "/(favicon.png|favicon.svg|logo.png|og-image.png|icons.svg|site.webmanifest)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
+      // Caching for public static images and media (production only)
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source:
+                "/(favicon.png|favicon.svg|logo.png|og-image.png|icons.svg|site.webmanifest)",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=86400, stale-while-revalidate=604800",
+                },
+              ],
+            },
+          ]
+        : []),
     ];
   },
 };

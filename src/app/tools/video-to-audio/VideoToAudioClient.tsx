@@ -2,6 +2,13 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import {
+  LuDownload,
+  LuLoaderCircle,
+  LuMusic,
+  LuTriangleAlert,
+  LuUpload,
+} from "react-icons/lu";
 import { extractAudioFromVideoFile } from "@/lib/audioExtraction";
 
 export default function VideoToAudioClient() {
@@ -146,9 +153,7 @@ export default function VideoToAudioClient() {
             }`}
           >
             <div className="mx-auto w-16 h-16 rounded-2xl bg-cyan-950/80 border border-cyan-800/60 flex items-center justify-center text-cyan-400 mb-4 shadow-inner">
-              <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-              </svg>
+              <LuMusic className="w-8 h-8" />
             </div>
 
             {selectedFile ? (
@@ -185,10 +190,7 @@ export default function VideoToAudioClient() {
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between text-cyan-400 font-medium">
                   <div className="flex items-center gap-2">
-                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                    </svg>
+                    <LuLoaderCircle className="animate-spin h-4 w-4" />
                     <span>{statusMsg || "Extracting audio..."}</span>
                   </div>
                   <span className="font-mono text-cyan-300 font-bold">{progress}%</span>
@@ -218,9 +220,7 @@ export default function VideoToAudioClient() {
 
             {errorMsg && (
               <div className="text-rose-400 font-medium flex items-center gap-2 text-xs">
-                <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
+                <LuTriangleAlert className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -235,9 +235,7 @@ export default function VideoToAudioClient() {
                   onClick={handleDownload}
                   className="flex-1 py-4 px-6 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-bold text-sm transition-all shadow-emerald-glow flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
+                  <LuDownload className="w-5 h-5" />
                   <span>Download {outputFileName || "Audio.wav"}</span>
                 </button>
                 <button
@@ -254,10 +252,7 @@ export default function VideoToAudioClient() {
                 disabled
                 className="w-full py-4 px-6 rounded-xl bg-[#18181B] border border-[#27272A] text-[#10B981] font-semibold text-sm cursor-not-allowed flex items-center justify-center gap-2 font-mono"
               >
-                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth={4} />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                </svg>
+                <LuLoaderCircle className="animate-spin h-5 w-5" />
                 <span>Extracting Audio ({progress}%)...</span>
               </button>
             ) : (
@@ -266,9 +261,7 @@ export default function VideoToAudioClient() {
                 onClick={() => fileInputRef.current?.click()}
                 className="w-full py-4 px-6 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-bold text-sm transition-all shadow-emerald-glow flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
               >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
+                <LuUpload className="w-5 h-5" />
                 <span>Select MP4, WebM, or MOV Video</span>
               </button>
             )}

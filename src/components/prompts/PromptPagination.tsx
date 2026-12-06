@@ -1,5 +1,7 @@
 "use client";
 
+import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+
 interface PromptPaginationProps {
   currentPage: number;
   totalPages: number;
@@ -65,9 +67,7 @@ export default function PromptPagination({
         aria-label="Previous Page"
         className="w-9 h-9 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA] border border-[#27272A] hover:border-[#3F3F46] flex items-center justify-center text-sm font-medium shadow-xs transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
       >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
+        <LuChevronLeft className="w-4 h-4" />
       </button>
 
       {/* Numbered Page Buttons */}
@@ -111,9 +111,7 @@ export default function PromptPagination({
         aria-label="Next Page"
         className="w-9 h-9 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA] border border-[#27272A] hover:border-[#3F3F46] flex items-center justify-center text-sm font-medium shadow-xs transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
       >
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
+        <LuChevronRight className="w-4 h-4" />
       </button>
     </nav>
   );

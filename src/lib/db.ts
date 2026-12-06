@@ -31,6 +31,25 @@ export interface UserCreditDoc {
   updatedAt?: Date;
 }
 
+export interface CatalogItemDoc {
+  _id?: ObjectId | string;
+  id?: string;
+  type: "prompt" | "guide";
+  title: string;
+  slug: string;
+  description: string;
+  price: number;
+  regularPrice?: number;
+  badge: string;
+  deliverables: string[];
+  samplePreview?: string;
+  chapters?: string[];
+  assetUrl?: string;
+  status: "published" | "draft";
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 /**
  * Returns connected MongoDB database instance
  */
@@ -49,6 +68,7 @@ export async function getCollections() {
     users: database.collection<UserDoc>("users"),
     userPurchases: database.collection<UserPurchaseDoc>("user_purchases"),
     userCredits: database.collection<UserCreditDoc>("user_credits"),
+    catalogItems: database.collection<CatalogItemDoc>("catalog_items"),
   };
 }
 
@@ -57,13 +77,14 @@ export async function getCollections() {
  */
 export async function ensureMongoIndexes() {
   try {
-    const { users, userPurchases, userCredits } = await getCollections();
+    const { users, userPurchases, userCredits, catalogItems } = await getCollections();
     await users.createIndex({ email: 1 }, { unique: true, sparse: true });
     await userPurchases.createIndex(
       { userId: 1, productId: 1 },
       { unique: true }
     );
     await userCredits.createIndex({ userId: 1 }, { unique: true });
+    await catalogItems.createIndex({ slug: 1 }, { unique: true });
   } catch (err) {
     console.warn("[MongoDB] Index initialization notice:", err);
   }

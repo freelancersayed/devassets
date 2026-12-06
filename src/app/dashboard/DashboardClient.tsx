@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { LuDownload } from "react-icons/lu";
 import { useSession, signOut } from "@/lib/auth-client";
 
 interface UserPurchase {
@@ -461,9 +462,7 @@ export default function DashboardClient() {
                             download
                             className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-bold text-xs sm:text-sm text-center shadow-sm shadow-[#10B981]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                           >
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
+                            <LuDownload className="w-4 h-4" />
                             <span>Download Full ZIP Package</span>
                           </a>
 
